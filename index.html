@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tie | Systems</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root{
+  --bg:#07070a;
+  --card:rgba(255,255,255,0.04);
+  --border:rgba(255,255,255,0.08);
+  --text:#fff;
+  --muted:#a1a1a1;
+  --accent:#00c3ff;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Inter, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* ===== GRID BACKGROUND ===== */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size:60px 60px;
+  opacity:0.15;
+  z-index:-3;
+}
+
+/* ===== FLOATING GLOWS ===== */
+.glow{
+  position:fixed;
+  width:500px;
+  height:500px;
+  border-radius:50%;
+  filter:blur(140px);
+  z-index:-2;
+  animation:float 12s ease-in-out infinite;
+}
+
+.glow.blue{
+  background:rgba(0,195,255,0.15);
+  top:-200px;
+  left:-200px;
+}
+
+.glow.white{
+  background:rgba(255,255,255,0.06);
+  bottom:-250px;
+  right:-250px;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(40px)}
+}
+
+/* ===== MOUSE GLOW ===== */
+.cursor-glow{
+  position:fixed;
+  width:300px;
+  height:300px;
+  border-radius:50%;
+  pointer-events:none;
+  background:radial-gradient(circle, rgba(0,195,255,0.15), transparent 60%);
+  transform:translate(-50%,-50%);
+  z-index:-1;
+}
+
+/* ===== NAV ===== */
+nav{
+  position:fixed;
+  top:20px;
+  left:50%;
+  transform:translateX(-50%);
+  width:92%;
+  max-width:1100px;
+  padding:14px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--border);
+  backdrop-filter:blur(16px);
+  border-radius:18px;
+  z-index:100;
+}
+
+nav span{
+  font-weight:700;
+  letter-spacing:2px;
+}
+
+nav a{
+  color:var(--muted);
+  margin-left:18px;
+  text-decoration:none;
+  font-size:14px;
+}
+
+nav a:hover{color:white}
+
+/* ===== HERO ===== */
+.hero{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+.hero h1{
+  font-size:100px;
+  margin:0;
+  letter-spacing:-5px;
+  background:linear-gradient(90deg,#fff,#00c3ff,#fff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-size:200%;
+  animation:shine 6s linear infinite;
+}
+
+@keyframes shine{
+  0%{background-position:0%}
+  100%{background-position:200%}
+}
+
+.hero p{
+  color:var(--muted);
+  max-width:650px;
+  font-size:18px;
+  line-height:1.6;
+}
+
+.badge{
+  padding:6px 14px;
+  border:1px solid var(--border);
+  border-radius:999px;
+  font-size:12px;
+  margin-bottom:15px;
+  color:var(--muted);
+}
+
+.btn{
+  margin-top:25px;
+  padding:13px 30px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:var(--card);
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:translateY(-4px) scale(1.02);
+  background:white;
+  color:black;
+}
+
+/* ===== SECTIONS ===== */
+section{
+  padding:120px 20px;
+  max-width:1100px;
+  margin:auto;
+}
+
+h2{
+  font-size:40px;
+  margin-bottom:25px;
+}
+
+/* ===== GRID ===== */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:22px;
+}
+
+/* ===== CARDS ===== */
+.card{
+  padding:24px;
+  border-radius:18px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,0.03);
+  backdrop-filter:blur(14px);
+  transition:0.4s;
+  position:relative;
+  overflow:hidden;
+}
+
+.card::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  background:linear-gradient(120deg,transparent,rgba(0,195,255,0.2),transparent);
+  transform:translateX(-100%);
+  transition:0.6s;
+}
+
+.card:hover::before{
+  transform:translateX(100%);
+}
+
+.card:hover{
+  transform:translateY(-10px);
+  border-color:rgba(0,195,255,0.4);
+}
+
+.card p{
+  color:var(--muted);
+  line-height:1.6;
+}
+
+/* ===== STATS ===== */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:18px;
+  margin-top:40px;
+}
+
+.stat{
+  padding:20px;
+  border-radius:16px;
+  border:1px solid var(--border);
+  background:var(--card);
+  text-align:center;
+}
+
+.stat h3{
+  font-size:26px;
+  margin:0;
+}
+
+.stat p{
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* ===== SOCIAL ===== */
+.icon{
+  width:50px;
+  height:50px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:var(--card);
+  text-decoration:none;
+  color:white;
+  transition:0.3s;
+}
+
+.icon:hover{
+  background:white;
+  color:black;
+  transform:scale(1.15);
+}
+
+/* ===== CONTACT ===== */
+.contact-box{
+  padding:28px;
+  border-radius:18px;
+  border:1px solid var(--border);
+  background:var(--card);
+}
+
+.contact-box a{
+  color:white;
+  font-weight:600;
+  text-decoration:none;
+}
+
+.contact-box a:hover{
+  color:var(--accent);
+}
+
+/* ===== FADE ===== */
+.fade{
+  opacity:0;
+  transform:translateY(40px);
+  transition:1s ease;
+}
+
+.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ===== FOOTER ===== */
+footer{
+  text-align:center;
+  padding:70px;
+  color:#666;
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow blue"></div>
+<div class="glow white"></div>
+<div class="cursor-glow" id="cursor"></div>
+
+<!-- NAV -->
+<nav>
+  <span>TIE</span>
+  <div>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero fade">
+  <div class="badge">Next-Gen Digital Services</div>
+  <h1>Tie</h1>
+  <p>High-performance automation systems, digital tools, and platform utilities built for speed, scale, and precision.</p>
+
+  <button class="btn" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
+    View
+  </button>
+
+  <div class="stats">
+    <div class="stat"><h3>Ultra Fast</h3><p>Execution speed</p></div>
+    <div class="stat"><h3>Secure</h3><p>Encrypted workflows</p></div>
+    <div class="stat"><h3>Custom</h3><p>Built per request</p></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="fade">
+  <h2>Systems</h2>
+
+  <div class="grid">
+
+    <div class="card">
+      <h3>Account Systems</h3>
+      <p>Support-driven systems for account recovery workflows and platform interaction tools.</p>
+    </div>
+
+    <div class="card">
+      <h3>Automation Engine</h3>
+      <p>High-speed automation pipelines for repetitive digital operations and task execution.</p>
+    </div>
+
+    <div class="card">
+      <h3>Data Infrastructure</h3>
+      <p>Optimized lookup and data retrieval systems for structured digital environments.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="fade">
+  <h2>About</h2>
+  <p style="color:var(--muted);line-height:1.7;">
+    Building lightweight, high-performance digital systems focused on automation, efficiency, and scalable online tools.
+  </p>
+
+  <div style="display:flex;gap:12px;margin-top:20px;">
+    <a class="icon" href="#"><i class="fa-brands fa-instagram"></i></a>
+    <a class="icon" href="#"><i class="fa-brands fa-telegram"></i></a>
+    <a class="icon" href="#"><i class="fa-brands fa-x-twitter"></i></a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="fade">
+  <h2>Contact</h2>
+
+  <div class="contact-box">
+    Telegram: <a href="https://t.me/temp756" target="_blank">@temp756</a>
+  </div>
+</section>
+
+<footer>© 2026 Tie — System Interface</footer>
+
+<script>
+/* fade */
+const elements=document.querySelectorAll('.fade');
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add('show');
+  });
+});
+elements.forEach(el=>observer.observe(el));
+
+/* cursor glow */
+const cursor=document.getElementById("cursor");
+window.addEventListener("mousemove",(e)=>{
+  cursor.style.left=e.clientX+"px";
+  cursor.style.top=e.clientY+"px";
+});
+</script>
+
+</body>
+</html>
